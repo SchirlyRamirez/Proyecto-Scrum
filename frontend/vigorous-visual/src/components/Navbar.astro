@@ -1,0 +1,84 @@
+---
+// No props needed, this is a static component
+---
+
+<nav class="bg-dark-light border-b border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <div class="flex items-center">
+        <a href="/home" class="text-xl sm:text-2xl font-bold text-primary">
+          Once Caldas App
+        </a>
+      </div>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="/home" class="text-gray-300 hover:text-white transition">
+          Partidos
+        </a>
+        <a href="/historial" class="text-gray-300 hover:text-white transition">
+          Historial
+        </a>
+        <a href="/perfil" class="text-gray-300 hover:text-white transition">
+          Perfil
+        </a>
+        <button 
+          id="logout-btn"
+          class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition"
+        >
+          Cerrar Sesión
+        </button>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button 
+        id="mobile-menu-btn"
+        class="md:hidden text-gray-300 hover:text-white p-2"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+      <a href="/home" class="block text-gray-300 hover:text-white hover:bg-dark py-2 px-4 rounded transition">
+        Partidos
+      </a>
+      <a href="/historial" class="block text-gray-300 hover:text-white hover:bg-dark py-2 px-4 rounded transition">
+        Historial
+      </a>
+      <a href="/perfil" class="block text-gray-300 hover:text-white hover:bg-dark py-2 px-4 rounded transition">
+        Perfil
+      </a>
+      <button 
+        id="logout-btn-mobile"
+        class="w-full text-left bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition"
+      >
+        Cerrar Sesión
+      </button>
+    </div>
+  </div>
+</nav>
+
+<script>
+  import { removeToken } from '../lib/api';
+  
+  // Logout buttons
+  const handleLogout = () => {
+    removeToken();
+    window.location.href = '/login';
+  };
+  
+  document.getElementById('logout-btn')?.addEventListener('click', handleLogout);
+  document.getElementById('logout-btn-mobile')?.addEventListener('click', handleLogout);
+  
+  // Mobile menu toggle
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+</script>
